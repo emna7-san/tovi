@@ -1,17 +1,17 @@
 # Tovi
 
-自分のPCの画面を共有して、友達にキーボード・マウス・ゲームパッドを使わせるためのWindowsアプリです。友達側はブラウザでリンクを開くだけで、何もインストールしません。
+自分のPCの画面を共有して、相手にキーボード・マウス・ゲームパッドを使わせるためのWindowsアプリです。相手側はブラウザでリンクを開くだけで、何もインストールしません。
 
 Discord の「Pass the Controller」が出るまでの間に作りました。出たあとも、画質やfpsの上限、ゲームパッドの割り当てなどで使い分けられるようにしたいと思っています。
 
-English: a Windows app that lets you share your screen and hand keyboard, mouse and gamepad control to friends. They only need a browser. Low latency (NVENC → WebCodecs), no account.
+English: a Windows app that lets you share your screen and hand keyboard, mouse and gamepad control to someone else. They only need a browser. Low latency (NVENC → WebCodecs), no account.
 
 ## 使い方
 
 1. [Releases](../../releases) からインストーラーをダウンロードして実行します。
 2. 画面全体かアプリを選んで「共有を始める」を押します。
-3. 出てきた招待リンクを友達に送ります。
-4. 友達が名前を入れて参加したら、「操作権を渡す」を押します。
+3. 出てきた招待リンクを相手に送ります。
+4. 相手が名前を入れて参加したら、「操作権を渡す」を押します。
 
 止めたいときは `Ctrl+Shift+F12` で、全員の操作を止められます。ショートカットは設定で変えられます。
 
@@ -20,17 +20,17 @@ English: a Windows app that lets you share your screen and hand keyboard, mouse 
 - 画面全体、または1つのアプリを共有。共有中に切り替えることもできます
 - アプリを共有したときは、そのアプリの音だけを送れます (Discord の通話の声が混ざりません)
 - キーボード、マウス、ゲームパッド (仮想Xbox 360) の操作
-- ゲームの振動を、友達のコントローラーに返す
+- ゲームの振動を、参加者のコントローラーに返す
 - 1人ずつ交代 / 全員同時
 - 参加を承認制にする、人数の上限、操作権の自動付与
-- 別のネットワークの友達も参加できる (Cloudflare のトンネルを使います)
+- 別のネットワークの相手も参加できる (Cloudflare のトンネルを使います)
 - 日本語・English・简体中文・한국어・Español
 
 ## 動作環境
 
 - Windows 10 / 11 (64bit)
 - GPU で映像を送るには NVIDIA のGPUが必要です。ない場合は CPU で処理します (画質と遅延は落ちます)
-- 友達側: 最新の Chrome / Edge / Safari
+- 参加する側: 最新の Chrome / Edge / Safari
 
 ## 気をつけてほしいこと
 
@@ -56,8 +56,8 @@ npm run dist        # インストーラーを dist/ に作成
 
 ## しくみ
 
-- ホスト: Electron。ローカルにHTTPとWebSocketのサーバーを立てて、友達のブラウザとWebRTCでつなぎます
-- 映像: ffmpeg の h264_nvenc で作って、DataChannel で送り、友達のブラウザが WebCodecs で表示します
+- ホスト: Electron。ローカルにHTTPとWebSocketのサーバーを立てて、参加者のブラウザとWebRTCでつなぎます
+- 映像: ffmpeg の h264_nvenc で作って、DataChannel で送り、参加者のブラウザが WebCodecs で表示します
 - 入力: DataChannel で届いた操作を、SendInput (キーボード・マウス) と ViGEm (ゲームパッド) でPCに入れます
 - アプリ単位の音声: WASAPI のプロセス単位ループバック (`native/appaudio.cpp`)
 

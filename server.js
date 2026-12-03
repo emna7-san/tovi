@@ -52,7 +52,7 @@ function createServer({ clientDir, getToken, hostKey }) {
         if (m.t === 'sig') sendJson(v, { t: 'sig', data: m.data });
         else if (m.t === 'kick') { sendJson(v, { t: 'kicked' }); v.close(); }
         else if (m.t === 'hold') sendJson(v, { t: 'hold' });
-        else if (m.t === 'reset') { try { v.close(4000); } catch (_) { /* ignore */ } } // つなぎ直し (友達側は自動で再接続する)
+        else if (m.t === 'reset') { try { v.close(4000); } catch (_) { /* ignore */ } } // つなぎ直し (参加者側は自動で再接続する)
       });
       ws.on('close', () => {
         if (host !== ws) return;

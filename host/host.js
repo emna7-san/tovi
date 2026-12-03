@@ -220,7 +220,7 @@ function setControl(id, on) {
   broadcastRoster();
   renderPlayers();
 }
-function onLoss(m) { // 友達側から届くパケット欠落率。続けて悪いときだけビットレートを下げる
+function onLoss(m) { // 参加者側から届くパケット欠落率。続けて悪いときだけビットレートを下げる
   if (!S.nv || !m.total) return;
   const rate = m.lost / m.total;
   S.lossBad = rate > 0.05 ? S.lossBad + 1 : 0;
@@ -496,7 +496,7 @@ async function start() {
     renderLink(); renderFooter();
     $('#idle').hidden = true; $('#live').hidden = false;
     setPill(true); renderPlayers();
-    ptc.tunnelStart(); // 離れた友達も常に招待できるように、共有開始と同時にインターネット用リンクを用意
+    ptc.tunnelStart(); // 離れた相手も常に招待できるように、共有開始と同時にインターネット用リンクを用意
   } catch (e) {
     console.error(e);
     S.sharing = false;

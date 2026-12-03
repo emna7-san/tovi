@@ -1,7 +1,7 @@
 {
   "name": "tovi",
   "version": "1.0.0",
-  "description": "Low-latency remote play: hand your screen and controller to a friend",
+  "description": "Low-latency remote play: share your screen and hand over control",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
