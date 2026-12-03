@@ -1,0 +1,89 @@
+{
+  "name": "tovi",
+  "version": "1.0.0",
+  "description": "Low-latency remote play: hand your screen and controller to a friend",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "fetch-bin": "node scripts/fetch-bin.js",
+    "dist": "electron-builder --win --x64",
+    "release": "electron-builder --win --publish always"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "^3.4.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Tovi",
+  "build": {
+    "appId": "com.passthecontroller.app",
+    "productName": "Tovi",
+    "copyright": "Tovi",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "input.js",
+      "tunnel.js",
+      "nvenc.js",
+      "host/**",
+      "client/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "ffmpeg/ffmpeg.exe",
+          "cloudflared.exe",
+          "ViGEmClient.dll",
+          "ViGEmBus_setup.exe",
+          "appaudio.exe"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tovi",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "emna7-san",
+        "repo": "tovi"
+      }
+    ]
+  }
+}

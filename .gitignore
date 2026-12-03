@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# 大きい実行ファイルは scripts/fetch-bin.js で取得する
+bin/ffmpeg/
+bin/cloudflared.exe
+bin/ViGEmBus_setup.exe
+*.log
+config.json
+tunnel-log.txt
+monitor-debug.json

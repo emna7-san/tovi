@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tovi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"></div>
+
+<section id="join" class="screen">
+  <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d8cff"/><stop offset="1" stop-color="#5ee6d0"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M9.5 12h13a3.5 3.5 0 0 1 3.4 4.3l-1 4.4a2.4 2.4 0 0 1-4 1.2L19 20.5h-6l-1.9 1.4a2.4 2.4 0 0 1-4-1.2l-1-4.4A3.5 3.5 0 0 1 9.5 12z" fill="#0a0a0f"/><path d="M11 14v3M9.5 15.5h3" stroke="#9d8cff" stroke-width="1.3" stroke-linecap="round"/><circle cx="21" cy="14.8" r="1" fill="#5ee6d0"/><circle cx="23" cy="16.8" r="1" fill="#9d8cff"/></svg>
+  <h1>参加する</h1>
+  <p class="lead">名前を入力して参加してください。操作するには、ホストから操作権をもらいます。</p>
+  <input id="name" maxlength="16" placeholder="あなたの名前" autocomplete="off">
+  <button id="go" class="cta">参加する</button>
+  <p class="foot">🎮 ゲームパッド、キーボード、マウスで操作できます</p>
+</section>
+
+<section id="stage" hidden>
+  <video id="v" autoplay playsinline disablepictureinpicture></video>
+  <canvas id="c" hidden></canvas>
+  <div id="surface"></div>
+
+  <div id="wait" class="center">
+    <div class="orb"></div>
+    <b id="waitTitle">ホストを待っています…</b>
+    <span id="waitSub">共有が始まると映像が表示されます</span>
+  </div>
+
+  <div id="hud" class="hud">
+    <div class="bar">
+      <button id="chip" class="chip"><i></i><span>接続中</span></button>
+      <div id="who" class="who"></div>
+      <div class="sp"></div>
+      <button id="vol" class="ic" title="音量"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none"/></svg></button>
+      <input id="volr" type="range" min="0" max="1" step="0.05" value="1">
+      <button id="lock" class="ic" title="マウス固定（FPS用）"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5" fill="none"/><path d="M12 3v7" fill="none"/></svg><em>マウス固定</em></button>
+      <button id="fs" class="ic" title="全画面"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none"/></svg></button>
+    </div>
+    <pre id="detail" class="detail" hidden></pre>
+  </div>
+
+  <div id="ctlbadge" class="ctlbadge" hidden></div>
+  <div id="toast" class="toast"></div>
+</section>
+<script src="i18n.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
