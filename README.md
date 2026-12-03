@@ -6,8 +6,6 @@ A Windows app that shares your screen and lets someone else play with their own 
 
 I started it because Discord is reportedly working on "Pass the Controller", and I did not want to wait. It should still be useful after that: no cap on quality or fps, one gamepad per player, and it works with any voice app.
 
-[Demo video](docs/demo.mp4)
-
 ## Quick start
 
 1. [Download the latest installer](https://github.com/emna7-san/tovi/releases/latest) (`Tovi.Setup.x.x.x.exe`) and run it. If Windows shows a warning, click "More info", then "Run anyway". The installer is not code-signed.

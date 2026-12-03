@@ -6,8 +6,6 @@
 
 Discord の「Pass the Controller」が出るまでの間に作りました。出たあとも、画質やfpsの上限、ゲームパッドの割り当てなどで使い分けられるようにしたいと思っています。
 
-[デモ動画](docs/demo.mp4)
-
 ## 使い方
 
 1. [最新版をダウンロード](https://github.com/emna7-san/tovi/releases/latest) (`Tovi.Setup.x.x.x.exe`)して実行します。Windows の警告が出たら「詳細情報」→「実行」を押してください。
