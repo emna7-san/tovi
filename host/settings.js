@@ -227,6 +227,7 @@ function renderSettings() {
 
   const h4 = document.createElement('h3'); h4.textContent = 'アプリ'; body.appendChild(h4);
   body.appendChild(row('Windows の起動時に自動で開く', 'インストール版のみ有効です', swEl(c.autoStart, (v) => save({ autoStart: v }))));
+  body.appendChild(row('このウィンドウを録画・配信に映さない', '', swEl(c.hideWindow !== false, (v) => save({ hideWindow: v }))));
   const sel = document.createElement('select'); sel.className = 'btn langsel';
   const mkOpt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; if (I18N.pref() === v) o.selected = true; sel.appendChild(o); };
   mkOpt('auto', 'システムの設定に合わせる'); Object.entries(I18N.LANGS).forEach(([k, n]) => mkOpt(k, n));

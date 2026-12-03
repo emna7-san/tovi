@@ -103,7 +103,7 @@ function setupUpdater() {
 
 // ---------- 設定 (config.json の settings) とショートカット ----------
 const SC_DEFAULT = { revokeAll: 'Control+Shift+F12', toggleShare: 'Control+Shift+F9', picker: 'Control+Shift+F10', toggleWindow: 'Control+Shift+F11' };
-const DEFAULTS = { quality: 'balanced', fps: 60, enc: 'auto', maxViewers: 4, audio: true, appAudio: true, cursor: true, mode: 'turn', autoGrant: false, bitrate: 0, height: 0, approve: false, autoStart: false };
+const DEFAULTS = { quality: 'balanced', fps: 60, enc: 'auto', maxViewers: 4, audio: true, appAudio: true, cursor: true, mode: 'turn', autoGrant: false, bitrate: 0, height: 0, approve: false, autoStart: false, hideWindow: true };
 const ACCEL_RE = /^(?:(?:Control|Alt|Shift|Super)\+)*(?:[A-Z0-9]|F(?:[1-9]|1\d|2[0-4])|Up|Down|Left|Right|Space|Return|Tab|Home|End|PageUp|PageDown|Insert|Delete)$/;
 function getSettings() {
   const s = (cfg && cfg.settings) || {};
@@ -119,7 +119,7 @@ function cleanPatch(p, cur) {
   if (Number.isInteger(p.bitrate) && (p.bitrate === 0 || (p.bitrate >= 2 && p.bitrate <= 80))) o.bitrate = p.bitrate;
   if ([0, 720, 1080, 1440, 4320].includes(p.height)) o.height = p.height;
   if (Number.isInteger(p.maxViewers)) o.maxViewers = Math.max(1, Math.min(8, p.maxViewers));
-  for (const k of ['audio', 'appAudio', 'cursor', 'autoGrant', 'approve', 'autoStart']) if (typeof p[k] === 'boolean') o[k] = p[k];
+  for (const k of ['audio', 'appAudio', 'cursor', 'autoGrant', 'approve', 'autoStart', 'hideWindow']) if (typeof p[k] === 'boolean') o[k] = p[k];
   if (p.shortcuts && typeof p.shortcuts === 'object') {
     const sc = { ...cur.shortcuts };
     for (const id of Object.keys(SC_DEFAULT)) {
@@ -157,7 +157,7 @@ function createWindow() {
     titleBarStyle: 'hidden', titleBarOverlay: { color: '#0a0a0f', symbolColor: '#8b8aa0', height: 44 },
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false },
   });
-  win.setContentProtection(true); // このウィンドウは共有映像に映らない
+  win.setContentProtection(getSettings().hideWindow !== false); // 既定: このウィンドウは共有映像・録画に映らない
   win.loadFile(path.join(__dirname, 'host', 'index.html'));
   win.once('ready-to-show', () => win.show());
 }
@@ -217,6 +217,7 @@ app.whenReady().then(async () => {
     cfg.settings = { ...cur, ...clean };
     saveCfg();
     if ('autoStart' in clean && app.isPackaged) { try { app.setLoginItemSettings({ openAtLogin: clean.autoStart }); } catch (_) { /* ignore */ } }
+    if ('hideWindow' in clean && win && !win.isDestroyed()) win.setContentProtection(clean.hideWindow);
     srv.setMax(cfg.settings.maxViewers);
     registerShortcuts();
     return { settings: getSettings(), failed: scFailed };

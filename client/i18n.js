@@ -104,6 +104,7 @@
     ['最初に入った人に操作権を渡す', 'Give control to the first person who joins', '把操作权交给第一个加入的人', '처음 들어온 사람에게 조작권 주기', 'Dar el control a quien entre primero'],
     ['Windows の起動時に自動で開く', 'Open automatically when Windows starts', 'Windows 启动时自动打开', 'Windows 시작 시 자동 실행', 'Abrir al iniciar Windows'],
     ['診断情報をコピー', 'Copy diagnostics', '复制诊断信息', '진단 정보 복사', 'Copiar diagnóstico'],
+    ['このウィンドウを録画・配信に映さない', 'Hide this window from recordings and streams', '录制和直播时隐藏此窗口', '녹화·방송에 이 창을 표시하지 않기', 'Ocultar esta ventana en grabaciones y emisiones'],
     ['言語', 'Language', '语言', '언어', 'Idioma'],
     ['システムの設定に合わせる', 'Same as system', '跟随系统', '시스템 설정 따르기', 'Igual que el sistema'],
     // 友達側
